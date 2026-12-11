@@ -4,9 +4,6 @@ GEPA-style RSI (reflective prompt evolution) with LangGraph, used to tune a Bank
 Batch-only, no user interaction; when it finishes, `gepa-demo` shows the whole evolution.
 
 ## Quick start
-
-You need to deal with `.env` on your own ...
-
 ```bash
 uv sync
 uv run gepa-optimize        # run GEPA -> runs/<ts>/ and runs/latest/
@@ -36,7 +33,7 @@ src/gepa_b77/
 Metric: classification accuracy (exact label match). The label list and output schema are added by code and are not part of the evolved text.
 
 ## Demo output
-I. original prompt + val/test accuracy -> II. per-iteration table (minibatch delta, accept/reject, critic diagnosis) -> III. diff of each step along the best prompt's lineage -> IV.final prompt, seed vs best results, top remaining confusions.
+I. original prompt + val/test accuracy -> II. per-iteration table (minibatch delta, accept/reject, critic diagnosis) -> III. diff of each step along the best prompt's lineage -> IV. final prompt, seed vs best results, top remaining confusions.
 
 ## Changing prompts
 - Just edit `skills/*/SKILL.md`; no code changes needed.

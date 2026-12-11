@@ -49,7 +49,8 @@ def pareto_select(pool: list[dict], rng: random.Random) -> dict:
     return rng.choices(front, weights=[wins[c["id"]] or 1 for c in front])[0]
 
 
-def build_graph(data: dict, task_llm, critic_llm, max_iters: int, minibatch: int, concurrency: int, seed: int):
+def build_graph(  data: dict, task_llm, critic_llm, max_iters: int, minibatch: int
+                , concurrency: int, seed: int):
     rng = random.Random(seed)
     classify = Classifier(task_llm, data["labels"], concurrency)
     critic = Critic(critic_llm, data["labels"])
@@ -57,7 +58,8 @@ def build_graph(data: dict, task_llm, critic_llm, max_iters: int, minibatch: int
     def seed_node(_: State):
         instruction = load_skill("classifier")[1]
         scores = [r["score"] for r in classify(instruction, data["val"])]
-        c0 = dict(id=0, parent=None, iter=0, instruction=instruction, diagnosis="(seed)", val_scores=scores, val_acc=acc(scores))
+        c0 = dict(id=0, parent=None, iter=0, instruction=instruction
+                  , diagnosis="(seed)", val_scores=scores, val_acc=acc(scores))
         print(f"[seed] val acc = {c0['val_acc']:.3f}")
         return {"pool": [c0], "iteration": 0}
 
